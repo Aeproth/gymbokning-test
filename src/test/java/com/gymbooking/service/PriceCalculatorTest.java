@@ -5,7 +5,6 @@ import com.gymbooking.model.MembershipType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -80,11 +79,11 @@ class PriceCalculatorTest {
     // Dag 6, övning 1A
     @ParameterizedTest(name = "{0} år, student {1}, {2} ger {3} %")
     @CsvSource({
-            "17, true, MONTHLY, 25",  "17, true, YEARLY, 25",
-            "30, true, MONTHLY, 20",  "30, true, YEARLY, 20",
-            "70, true, MONTHLY, 30",  "70, true, YEARLY, 30",
+            "17, true, MONTHLY, 25", "17, true, YEARLY, 25",
+            "30, true, MONTHLY, 20", "30, true, YEARLY, 20",
+            "70, true, MONTHLY, 30", "70, true, YEARLY, 30",
             "17, false, MONTHLY, 25", "17, false, YEARLY, 25",
-            "30, false, MONTHLY, 0",  "30, false, YEARLY, 0",
+            "30, false, MONTHLY, 0", "30, false, YEARLY, 0",
             "70, false, MONTHLY, 30", "70, false, YEARLY, 30"
     })
     @DisplayName("Rabatterna enligt decision table")
