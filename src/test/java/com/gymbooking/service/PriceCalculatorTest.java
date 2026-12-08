@@ -77,5 +77,24 @@ class PriceCalculatorTest {
         assertEquals(30, calculator.getDiscountPercent(member));
     }
 
+    // Dag 6, övning 1A
+    @ParameterizedTest(name = "{0} år, student {1}, {2} ger {3} %")
+    @CsvSource({
+            "17, true, MONTHLY, 25",  "17, true, YEARLY, 25",
+            "30, true, MONTHLY, 20",  "30, true, YEARLY, 20",
+            "70, true, MONTHLY, 30",  "70, true, YEARLY, 30",
+            "17, false, MONTHLY, 25", "17, false, YEARLY, 25",
+            "30, false, MONTHLY, 0",  "30, false, YEARLY, 0",
+            "70, false, MONTHLY, 30", "70, false, YEARLY, 30"
+    })
+    @DisplayName("Rabatterna enligt decision table")
+    void discountDecisionTable(int age, boolean student,
+                               MembershipType type, int expectedDiscount) {
+        Member member = new Member(1, "Test Person", age,
+                "test@example.com", type, student);
 
+        int discount = calculator.getDiscountPercent(member);
+
+        assertEquals(expectedDiscount, discount);
+    }
 }
